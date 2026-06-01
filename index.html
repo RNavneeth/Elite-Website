@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Elite Cafe - Where coffee meets elegance. Experience our artisan coffee, exquisite pastries, and cozy, luxurious atmosphere.">
+  <title>Elite Cafe | Premium Coffeehouse & Bakery</title>
+  
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#home" class="logo">Elite<span>Cafe</span></a>
+      
+      <nav class="nav-links" id="nav-links">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme">
+          <!-- Sun Icon for Light Mode -->
+          <svg class="sun-icon" viewBox="0 0 24 24">
+            <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+          </svg>
+          <!-- Moon Icon for Dark Mode -->
+          <svg class="moon-icon" viewBox="0 0 24 24">
+            <path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10 0-4.7 3.3-8.8 8-9.7.5-.1 1 .3 1 .8s-.3 1-.8 1.1c-3.6.8-6.2 4-6.2 7.8 0 4.4 3.6 8 8 8 3.8 0 7-2.6 7.8-6.2.1-.5.6-.8 1.1-.8.5 0 .9.5.8 1-.9 4.7-5 8-9.7 8z"/>
+          </svg>
+        </button>
+        
+        <!-- Mobile Menu Toggle Button -->
+        <div class="mobile-menu-btn" id="mobile-menu-btn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="slider-container">
+      <!-- Slide 1 -->
+      <div class="slide active" style="background-image: url('images/hero_latte.png');">
+        <div class="hero-content">
+          <p class="section-subtitle">Welcome to Elite Cafe</p>
+          <h1 class="hero-title">Where Coffee Meets <span>Elegance</span></h1>
+          <p class="hero-tagline">Crafting exceptional sensory journeys with premium single-origin beans, artisanal baking, and sophisticated hospitality.</p>
+          <div class="hero-buttons">
+            <a href="#menu" class="btn btn-primary">View Menu</a>
+            <a href="#contact" class="btn btn-outline">Find Us</a>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="slide" style="background-image: url('images/hero_interior.png');">
+        <div class="hero-content">
+          <p class="section-subtitle">Our Atmosphere</p>
+          <h1 class="hero-title">Your Modern <span>Sanctuary</span></h1>
+          <p class="hero-tagline">Step away from the rush. Experience curated interior aesthetics designed for comfortable work sessions, relaxed conversations, or cozy quiet hours.</p>
+          <div class="hero-buttons">
+            <a href="#gallery" class="btn btn-primary">Explore Gallery</a>
+            <a href="#about" class="btn btn-outline">Our Story</a>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="slide" style="background-image: url('images/hero_pastry.png');">
+        <div class="hero-content">
+          <p class="section-subtitle">Exquisite Tastes</p>
+          <h1 class="hero-title">Delicate <span>Handcrafted</span> Bites</h1>
+          <p class="hero-tagline">Indulge in freshly baked signature pastries, rich desserts, and organic gourmet snacks prepared daily by our pastry chefs.</p>
+          <div class="hero-buttons">
+            <a href="#menu" class="btn btn-primary">Our Sweets</a>
+            <a href="#contact" class="btn btn-outline">Reserve a Table</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider Arrows -->
+    <button class="slider-arrow slider-prev" id="slider-prev" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+    </button>
+    <button class="slider-arrow slider-next" id="slider-next" aria-label="Next slide">
+      <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+    </button>
+
+    <!-- Slider Dots -->
+    <div class="slider-dots" id="slider-dots">
+      <span class="slider-dot active" data-index="0"></span>
+      <span class="slider-dot" data-index="1"></span>
+      <span class="slider-dot" data-index="2"></span>
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    <a href="#about" class="scroll-down">
+      <span>Scroll Down</span>
+      <svg viewBox="0 0 24 24"><path d="M7.41 7.84L12 12.42l4.59-4.58L18 9.25l-6 6-6-6z"/></svg>
+    </a>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="section-padding">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="section-subtitle">Discover Our Heritage</span>
+          <h2 class="section-title">A Journey of Passion and Quality</h2>
+          <p class="about-lead">Founded in 2018, Elite Cafe has been dedicated to cultivating a refined coffee culture that respects the bean and elevates the guest experience.</p>
+          <p>What began as a small roasting workshop has blossomed into a cherished local retreat for coffee lovers, artists, and professionals. We source our coffee beans sustainably from micro-lots in Colombia, Ethiopia, and Sumatra, roasting them meticulously to highlight their unique origin flavor profiles.</p>
+          
+          <div class="about-features">
+            <!-- Feature 1 -->
+            <div class="about-feature-card glass-card">
+              <h3>
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                Our Mission
+              </h3>
+              <p>To serve exceptionally crafted coffee and culinary delights in an environment that inspires connection, mindfulness, and comfort.</p>
+            </div>
+            <!-- Feature 2 -->
+            <div class="about-feature-card glass-card">
+              <h3>
+                <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                Our Vision
+              </h3>
+              <p>To elevate local hospitality by making ethical coffee cultivation, precision roasting, and artisanal baking accessible and appreciated.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-image-wrapper">
+          <img src="images/about_story.png" alt="Barista brewing artisan coffee using V60 pour-over method">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="section-padding menu-section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-subtitle">Exquisite Offerings</span>
+        <h2 class="section-title">Our Curated Menu</h2>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="filter-container">
+        <button class="filter-btn active" data-filter="all">All Items</button>
+        <button class="filter-btn" data-filter="coffee">Coffee</button>
+        <button class="filter-btn" data-filter="snacks">Snacks</button>
+        <button class="filter-btn" data-filter="desserts">Desserts</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="menu-grid" id="menu-grid">
+        <!-- Coffee 1 -->
+        <div class="menu-item-card glass-card show" data-category="coffee">
+          <span class="menu-item-tag">Signature</span>
+          <div class="menu-item-header">
+            <h3 class="menu-item-title">Single Origin Espresso</h3>
+            <span class="menu-item-divider"></span>
+            <span class="menu-item-price">$3.50</span>
+          </div>
+          <p class="menu-item-desc">Meticulously pulled double shot of Columbia El Diviso. Notes of red grape, sugarcane, and dark chocolate.</p>
+        </div>
+        
+        <!-- Coffee 2 -->
+        <div class="menu-item-card glass-card show" data-category="coffee">
+          <div class="menu-item-header">
+            <h3 class="menu-item-title">Velvet Cappuccino</h3>
+            <span class="menu-item-divider"></span>
+            <span class="menu-item-price">$4.50</span>
+          </div>
+          <p class="menu-item-desc">Double espresso topped with micro-foamed organic whole milk and a delicate dust of premium cacao.</p>
+        </div>
+
+        <!-- Coffee 3 -->
+        <div class="menu-item-card glass-card show" data-category="coffee">
+          <div class="menu-item-header">
+            <h3 class="menu-item-title">Caramel Macchiato</h3>
+            <span class="menu-item-divider"></span>
+            <span class="menu-item-price">$5.25</span>
+          </div>
+          <p class="menu-item-desc">Steamed milk stained with espresso and sweetened with house-made Madagascar vanilla syrup and dark caramel drizzle.</p>
+        </div>
+
+        <!-- Coffee 4 -->
+        <div class="menu-item-card glass-card show" data-category="coffee">
+          <div class="menu-item-header">
+            <h3 class="menu-item-title">Cold Brew Infusion</h3>
+            <span class="menu-item-divider"></span>
+            <span class="menu-item-price">$4.00</span>
+          </div>
+          <p class="menu-item-desc">Slow-steeped for 18 hours in cold filtered water, providing an ultra-smooth profile with natural maple sweetness.</p>
+        </div>
+
+        <!-- Snacks 1 -->
+        <div class="menu-item-card glass-card show" data-category="snacks">
+          <div class="menu-item-header">
+            <h3 class="menu-item-title">Avocado Artisanal Toast</h3>
+            <span class="menu-item-divider"></span>
+            <span class="menu-item-price">$8.50</span>
+          </div>
+          <p class="menu-item-desc">Freshly mashed avocado on toasted sourdough, cherry tomatoes, feta cheese crumble, radish, and micro-herbs.</p>
+        </div>
+
+        <!-- Snacks 2 -->
+        <div class="menu-item-card glass-card show" data-category="snacks">
+          <span class="menu-item-tag">Hot</span>
+          <div class="menu-item-header">
+            <h3 class="menu-item-title">Caprese Focaccia Panini</h3>
+            <span class="menu-item-divider"></span>
+            <span class="menu-item-price">$10.50</span>
+          </div>
+          <p class="menu-item-desc">Grilled house rosemary focaccia filled with heirloom tomatoes, fresh buffalo mozzarella, and wild arugula pesto.</p>
+        </div>
+
+        <!-- Snacks 3 -->
+        <div class="menu-item-card glass-card show" data-category="snacks">
+          <div class="menu-item-header">
+            <h3 class="menu-item-title">Parmesan Truffle Fries</h3>
+            <span class="menu-item-divider"></span>
+            <span class="menu-item-price">$7.00</span>
+          </div>
+          <p class="menu-item-desc">Double-cooked golden potato wedges tossed in white truffle oil, shaved Parmigiano-Reggiano, and fresh parsley.</p>
+        </div>
+
+        <!-- Desserts 1 -->
+        <div class="menu-item-card glass-card show" data-category="desserts">
+          <div class="menu-item-header">
+            <h3 class="menu-item-title">Chocolate Croissant</h3>
+            <span class="menu-item-divider"></span>
+            <span class="menu-item-price">$4.50</span>
+          </div>
+          <p class="menu-item-desc">Flaky, multi-layered butter pastry dough baked daily, stuffed with rich dark Belgian chocolate batons.</p>
+        </div>
+
+        <!-- Desserts 2 -->
+        <div class="menu-item-card glass-card show" data-category="desserts">
+          <span class="menu-item-tag">Classic</span>
+          <div class="menu-item-header">
+            <h3 class="menu-item-title">New York Baked Cheesecake</h3>
+            <span class="menu-item-divider"></span>
+            <span class="menu-item-price">$6.50</span>
+          </div>
+          <p class="menu-item-desc">Creamy, rich baked cheesecake base on a graham cracker crust, topped with fresh raspberry coulis.</p>
+        </div>
+
+        <!-- Desserts 3 -->
+        <div class="menu-item-card glass-card show" data-category="desserts">
+          <div class="menu-item-header">
+            <h3 class="menu-item-title">Warm Chocolate Lava Cake</h3>
+            <span class="menu-item-divider"></span>
+            <span class="menu-item-price">$8.00</span>
+          </div>
+          <p class="menu-item-desc">Indulgent dark chocolate cake with a molten warm center. Served with a scoop of organic vanilla bean gelato.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="section-padding">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-subtitle">Visual Moments</span>
+        <h2 class="section-title">The Cafe Gallery</h2>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="filter-container">
+        <button class="filter-btn active" data-filter="all">All Photos</button>
+        <button class="filter-btn" data-filter="coffee">Coffee</button>
+        <button class="filter-btn" data-filter="food">Food</button>
+        <button class="filter-btn" data-filter="interior">Interior</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Photo 1 -->
+        <div class="gallery-item show" data-category="coffee" data-src="images/hero_latte.png" data-caption="Artisanal Latte Art">
+          <img src="images/hero_latte.png" alt="Artisanal Latte Art">
+          <div class="gallery-overlay">
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+            <h3>Artisanal Latte Art</h3>
+            <p>Coffee</p>
+          </div>
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="gallery-item show" data-category="interior" data-src="images/hero_interior.png" data-caption="Cozy Evening Ambiance">
+          <img src="images/hero_interior.png" alt="Cozy Evening Ambiance">
+          <div class="gallery-overlay">
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+            <h3>Cozy Evening Ambiance</h3>
+            <p>Interior</p>
+          </div>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="gallery-item show" data-category="food" data-src="images/hero_pastry.png" data-caption="Warm Croissants & Coffee">
+          <img src="images/hero_pastry.png" alt="Warm Croissants & Coffee">
+          <div class="gallery-overlay">
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+            <h3>Warm Croissants & Coffee</h3>
+            <p>Food</p>
+          </div>
+        </div>
+
+        <!-- Photo 4 -->
+        <div class="gallery-item show" data-category="coffee" data-src="images/about_story.png" data-caption="Precision Pour-Over Method">
+          <img src="images/about_story.png" alt="Precision Pour-Over Method">
+          <div class="gallery-overlay">
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+            <h3>Precision Pour-Over Method</h3>
+            <p>Coffee</p>
+          </div>
+        </div>
+
+        <!-- Photo 5 - Repurposed latte img for layout density -->
+        <div class="gallery-item show" data-category="interior" data-src="images/hero_interior.png" data-caption="Elegant Seating Area">
+          <img src="images/hero_interior.png" alt="Elegant Seating Area">
+          <div class="gallery-overlay">
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+            <h3>Elegant Seating Area</h3>
+            <p>Interior</p>
+          </div>
+        </div>
+
+        <!-- Photo 6 - Repurposed pastry img for layout density -->
+        <div class="gallery-item show" data-category="food" data-src="images/hero_pastry.png" data-caption="Premium Artisan Desserts">
+          <img src="images/hero_pastry.png" alt="Premium Artisan Desserts">
+          <div class="gallery-overlay">
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+            <h3>Premium Artisan Desserts</h3>
+            <p>Food</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close Lightbox">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Testimonials Section -->
+  <section class="section-padding testimonials-section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-subtitle">Guest Experiences</span>
+        <h2 class="section-title">What Our Guests Say</h2>
+      </div>
+
+      <div class="testimonials-slider">
+        <div class="testimonials-track" id="testimonials-track">
+          <!-- Slide 1 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card glass-card">
+              <svg class="quote-icon" viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+              <div class="star-rating">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              </div>
+              <p class="testimonial-text">"The single origin espresso here is a masterpiece. The notes of fruit and chocolate are so clear. Combined with the calm atmosphere and elegant interior, this is my absolute favorite place to work."</p>
+              <div class="testimonial-author">
+                <img src="images/hero_latte.png" alt="Sarah Miller" class="author-img">
+                <span class="author-name">Sarah Miller</span>
+                <span class="author-role">UX Designer / Coffee Enthusiast</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card glass-card">
+              <svg class="quote-icon" viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+              <div class="star-rating">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              </div>
+              <p class="testimonial-text">"Best chocolate croissant I have ever eaten. The layers are incredibly flaky, and the chocolate is premium. I also appreciate the smooth dark/light mode toggle on the website which mirrors the cafe's evening lighting shift."</p>
+              <div class="testimonial-author">
+                <img src="images/hero_pastry.png" alt="Marcus Thompson" class="author-img">
+                <span class="author-name">Marcus Thompson</span>
+                <span class="author-role">Culinary Blogger</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card glass-card">
+              <svg class="quote-icon" viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+              <div class="star-rating">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              </div>
+              <p class="testimonial-text">"Elite Cafe has become our team's weekend meeting spot. The baristas treat brewing like a science. We tried their Caprese Focaccia and it is out of this world. Highly recommend!"</p>
+              <div class="testimonial-author">
+                <img src="images/about_story.png" alt="Emily Rodriguez" class="author-img">
+                <span class="author-name">Emily Rodriguez</span>
+                <span class="author-role">Creative Director</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial Dots -->
+        <div class="testimonials-dots" id="testimonials-dots">
+          <span class="slider-dot active" data-index="0"></span>
+          <span class="slider-dot" data-index="1"></span>
+          <span class="slider-dot" data-index="2"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section-padding">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-subtitle">Reach Out & Visit Us</span>
+        <h2 class="section-title">Contact & Location</h2>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Left: Contact info and map -->
+        <div class="contact-info">
+          <div class="contact-card glass-card">
+            <!-- Address -->
+            <div class="contact-item">
+              <div class="contact-icon-box">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              </div>
+              <div class="contact-detail">
+                <h3>Our Location</h3>
+                <p>Akkithimana Halli, Shanti Nagar, Bengaluru, Karnataka 560027</p>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="contact-item">
+              <div class="contact-icon-box">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              </div>
+              <div class="contact-detail">
+                <h3>Phone Number</h3>
+                <p>+91 63603 79389</p>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="contact-item">
+              <div class="contact-icon-box">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              </div>
+              <div class="contact-detail">
+                <h3>Email Address</h3>
+                <p>nnavneeth54@gmail.com</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Embedded Map -->
+          <div class="map-container">
+            <div id="map-element"></div>
+          </div>
+        </div>
+
+        <!-- Right: Message Form -->
+        <div class="contact-form-container glass-card">
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" class="form-control" placeholder="e.g., Jane Doe" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="e.g., jane@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" class="form-control" placeholder="e.g., Table Reservation, Inquiry" required>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Your Message</label>
+              <textarea id="message" name="message" class="form-control" placeholder="Type your message here..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="align-self: flex-start; margin-top: 10px;">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- About column -->
+        <div class="footer-col footer-about">
+          <a href="#home" class="footer-logo">Elite<span>Cafe</span></a>
+          <p>An artisan retreat dedicated to coffee excellence, premium pastry craft, and modern aesthetic comfort. Join us for a cup of handcrafted perfection.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m13 2h-2.5A3.5 3.5 0 0 0 12 8.5V11h-2v3h2v7h3v-7h3v-3h-3V9a1 1 0 0 1 1-1h2V5z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.8 2a3.8 3.8 0 0 0-3.8 3.8v8.4A3.8 3.8 0 0 0 7 20h10a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 17 4H7m5 3a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter / X">
+              <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links column -->
+        <div class="footer-col footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#menu">Our Menu</a></li>
+            <li><a href="#gallery">Cafe Gallery</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Hours column -->
+        <div class="footer-col footer-hours">
+          <h3>Opening Hours</h3>
+          <p><strong>Monday - Friday:</strong><br>7:00 AM - 9:00 PM</p>
+          <p><strong>Saturday - Sunday:</strong><br>8:00 AM - 10:00 PM</p>
+          <p><strong>Public Holidays:</strong><br>8:00 AM - 6:00 PM</p>
+        </div>
+
+        <!-- Newsletter column -->
+        <div class="footer-col footer-newsletter">
+          <h3>Stay Updated</h3>
+          <p>Subscribe to our newsletter for exclusive recipes, coffee workshops, and seasonal menu previews.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" placeholder="Your email address" class="newsletter-input" required aria-label="Newsletter email input">
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe">
+              <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Elite Cafe. All rights reserved. Designed with sophistication.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- Main Script -->
+  <script src="script.js"></script>
+</body>
+</html>
